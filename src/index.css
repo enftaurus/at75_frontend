@@ -1,0 +1,225 @@
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700&family=Cinzel:wght@500;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  font-family: 'Barlow Condensed', sans-serif;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+.marquee-shell {
+  width: 100%;
+  overflow: hidden;
+  border-radius: 9999px;
+  border: 1px solid rgba(251, 191, 36, 0.35);
+  background: linear-gradient(90deg, rgba(120, 0, 0, 0.4), rgba(0, 0, 0, 0.5));
+}
+
+.marquee-track {
+  display: inline-flex;
+  width: max-content;
+  white-space: nowrap;
+  padding: 0.5rem 0;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(252, 211, 77, 0.95);
+  animation: marqueeLeft 16s linear infinite;
+}
+
+.ambient-grid {
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(rgba(251, 191, 36, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(251, 191, 36, 0.05) 1px, transparent 1px);
+  background-size: 36px 36px;
+  mask-image: radial-gradient(circle at center, black 35%, transparent 90%);
+  opacity: 0.25;
+}
+
+.ambient-spot {
+  position: absolute;
+  width: 16rem;
+  height: 16rem;
+  border-radius: 9999px;
+  filter: blur(30px);
+  opacity: 0.28;
+}
+
+.ambient-spot-a {
+  top: 8%;
+  left: 10%;
+  background: radial-gradient(circle at 30% 30%, rgba(220, 38, 38, 0.8), transparent 65%);
+  animation: swayA 11s ease-in-out infinite;
+}
+
+.ambient-spot-b {
+  top: 20%;
+  right: 7%;
+  background: radial-gradient(circle at 30% 30%, rgba(251, 191, 36, 0.7), transparent 68%);
+  animation: swayB 14s ease-in-out infinite;
+}
+
+.ambient-spot-c {
+  bottom: 3%;
+  left: 34%;
+  background: radial-gradient(circle at 30% 30%, rgba(185, 28, 28, 0.8), transparent 68%);
+  animation: swayC 13s ease-in-out infinite;
+}
+
+.sparks-layer {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.spark {
+  position: absolute;
+  bottom: -6%;
+  width: 2px;
+  height: 36px;
+  border-radius: 9999px;
+  background: linear-gradient(to top, rgba(248, 113, 113, 0.8), rgba(251, 191, 36, 0));
+  opacity: 0;
+  animation: riseSpark linear infinite;
+}
+
+.morghulis-popup {
+  position: absolute;
+  padding: 0.45rem 0.8rem;
+  border: 1px solid rgba(251, 191, 36, 0.6);
+  border-radius: 0.7rem;
+  background: linear-gradient(140deg, rgba(127, 29, 29, 0.88), rgba(8, 8, 8, 0.92));
+  color: #fde68a;
+  font-family: 'Cinzel', serif;
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  box-shadow: 0 0 26px rgba(220, 38, 38, 0.35);
+  animation: popupFloat 2.8s ease forwards;
+}
+
+.flame-orb {
+  position: absolute;
+  width: 18rem;
+  height: 18rem;
+  border-radius: 9999px;
+  filter: blur(40px);
+  opacity: 0.28;
+  pointer-events: none;
+  animation: floatOrb 8s ease-in-out infinite;
+}
+
+.flame-orb-left {
+  top: 10%;
+  left: -4rem;
+  background: radial-gradient(circle at 30% 30%, rgba(251, 191, 36, 0.8), rgba(220, 38, 38, 0.1) 65%);
+}
+
+.flame-orb-right {
+  bottom: 10%;
+  right: -4rem;
+  animation-delay: 1.5s;
+  background: radial-gradient(circle at 30% 30%, rgba(220, 38, 38, 0.72), rgba(251, 191, 36, 0.12) 65%);
+}
+
+@keyframes floatOrb {
+  0%,
+  100% {
+    transform: translateY(0px) scale(1);
+  }
+  50% {
+    transform: translateY(-16px) scale(1.05);
+  }
+}
+
+@keyframes marqueeLeft {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes swayA {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+  50% {
+    transform: translate(12px, -20px) scale(1.08);
+  }
+}
+
+@keyframes swayB {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+  50% {
+    transform: translate(-20px, 14px) scale(1.05);
+  }
+}
+
+@keyframes swayC {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+  50% {
+    transform: translate(15px, -10px) scale(1.12);
+  }
+}
+
+@keyframes riseSpark {
+  0% {
+    transform: translateY(0);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.8;
+  }
+  80% {
+    opacity: 0.4;
+  }
+  100% {
+    transform: translateY(-110vh);
+    opacity: 0;
+  }
+}
+
+@keyframes popupFloat {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.82);
+  }
+  18% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.03);
+  }
+  65% {
+    opacity: 0.95;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, calc(-50% - 36px)) scale(1.05);
+  }
+}
