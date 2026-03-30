@@ -15,6 +15,8 @@ const PHASES = {
   DASHBOARD: 'dashboard',
 }
 
+const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL || 'http://127.0.0.1:8000').replace(/\/$/, '')
+
 function App() {
   const [phase, setPhase] = useState(PHASES.INTRO)
   const [showValarModal, setShowValarModal] = useState(false)
@@ -98,7 +100,7 @@ function App() {
       setPassword('')
       setAnalysis(null)
 
-      const response = await axios.get('/api/captcha', {
+      const response = await axios.get(`${API_BASE_URL}/captcha`, {
         params: { ht_no: htNo.trim() },
       })
 
@@ -126,7 +128,7 @@ function App() {
       setLoading(true)
       setError('')
 
-      const response = await axios.post('/api/get_analysis', null, {
+      const response = await axios.post(`${API_BASE_URL}/get_analysis`, null, {
         params: {
           ht_no: htNo.trim(),
           captcha: captcha.trim(),
